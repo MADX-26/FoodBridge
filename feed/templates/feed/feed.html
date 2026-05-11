@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Food Feed</title>
+</head>
+
+<body>
+
+    <h1>Available Food</h1>
+
+    {% for food in foods %}
+
+        <hr>
+
+        <h2>{{ food.food_name }}</h2>
+
+        <p>
+            Quantity:
+            {{ food.quantity }}
+        </p>
+
+        <p>
+            Type:
+            {{ food.food_type }}
+        </p>
+
+        <p>
+            Expiry:
+            {{ food.expiry_time }}
+        </p>
+
+        <p>
+            Restaurant:
+            {{ food.restaurant.username }}
+        </p>
+
+        {% if food.food_type == 'discount' %}
+
+            <p>
+                Price:
+                ₹{{ food.price }}
+            </p>
+
+        {% endif %}
+        {% if food.food_type == 'free' %}
+
+    <a href="/claim-food/{{ food.id }}/">
+
+        Claim Free Food
+
+    </a>
+
+        {% elif food.food_type == 'discount' %}
+
+            <a href="/claim-food/{{ food.id }}/">
+
+                Reserve Discount Food
+
+            </a>
+
+        {% endif %}
+
+    {% endfor %}
+
+</body>
+
+</html>

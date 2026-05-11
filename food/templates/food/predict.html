@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>
+
+        Food Waste Prediction
+
+    </title>
+
+</head>
+
+<body>
+
+    <h1>
+
+        🤖 AI Food Waste Prediction
+
+    </h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <label>
+
+            Customers Today
+
+        </label>
+
+        <input
+            type="number"
+            name="customers"
+        >
+
+        <br><br>
+
+        <label>
+
+            Meals Prepared
+
+        </label>
+
+        <input
+            type="number"
+            name="meals_prepared"
+        >
+
+        <br><br>
+
+        <button type="submit">
+
+            Predict Leftover
+
+        </button>
+
+    </form>
+
+    {% if prediction is not None %}
+
+        <h2>
+
+            Estimated Leftover Meals:
+            {{ prediction }}
+
+        </h2>
+
+    {% endif %}
+
+</body>
+
+</html>

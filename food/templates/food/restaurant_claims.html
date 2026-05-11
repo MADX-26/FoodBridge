@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>
+
+        Restaurant Claims
+
+    </title>
+
+</head>
+
+<body>
+
+    <h1>
+
+        🍽 Food Claims
+
+    </h1>
+
+    {% for claim in claims %}
+
+        <div>
+
+            <h2>
+
+                {{ claim.food.food_name }}
+
+            </h2>
+
+            <p>
+
+                Claimed By:
+                {{ claim.user.username }}
+
+            </p>
+
+            <p>
+
+                Status:
+                {{ claim.status }}
+
+            </p>
+
+            <p>
+
+                Claimed At:
+                {{ claim.claimed_at }}
+
+            </p>
+
+            {% if claim.status == 'pending' %}
+
+                <a href="/approve-claim/{{ claim.id }}/">
+
+                    Approve
+
+                </a>
+
+                <br><br>
+
+                <a href="/reject-claim/{{ claim.id }}/">
+
+                    Reject
+
+                </a>
+
+            {% endif %}
+
+            <hr>
+
+        </div>
+
+    {% empty %}
+
+        <p>
+
+            No claims yet.
+
+        </p>
+
+    {% endfor %}
+
+</body>
+
+</html>

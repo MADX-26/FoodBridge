@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>
+
+        Notifications
+
+    </title>
+
+</head>
+
+<body>
+
+    <h1>
+
+        🔔 Notifications
+
+    </h1>
+
+    {% for notification in notifications %}
+
+        <div>
+
+            <p>
+
+                {{ notification.message }}
+
+            </p>
+
+            <p>
+
+                {{ notification.created_at }}
+
+            </p>
+
+            <hr>
+
+        </div>
+
+    {% empty %}
+
+        <p>
+
+            No notifications.
+
+        </p>
+
+    {% endfor %}
+
+</body>
+
+</html>

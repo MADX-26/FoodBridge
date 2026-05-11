@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>
+
+        {{ restaurant.username }}
+
+    </title>
+
+</head>
+
+<body>
+
+    <h1>
+
+        🍴 {{ restaurant.username }}
+
+    </h1>
+
+    <p>
+
+        ❤️ Total Supports:
+        {{ total_supports }}
+
+    </p>
+
+    <hr>
+
+    <h2>
+
+        Food Contributions
+
+    </h2>
+
+    {% for food in foods %}
+
+        <div>
+
+            <h3>
+
+                {{ food.food_name }}
+
+            </h3>
+
+            <p>
+
+                Quantity:
+                {{ food.quantity }}
+
+            </p>
+
+            <p>
+
+                Type:
+                {{ food.food_type }}
+
+            </p>
+
+            <p>
+
+                Expiry:
+                {{ food.expiry_time }}
+
+            </p>
+
+            {% if food.food_type == 'discount' %}
+
+                <p>
+
+                    Price:
+                    ₹{{ food.price }}
+
+                </p>
+
+            {% endif %}
+
+            <hr>
+
+        </div>
+
+    {% endfor %}
+
+</body>
+
+</html>

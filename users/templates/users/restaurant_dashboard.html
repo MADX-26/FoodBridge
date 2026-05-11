@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>
+
+        Restaurant Dashboard
+
+    </title>
+
+</head>
+
+<body>
+
+    <h1>
+
+        🍴 Restaurant Dashboard
+
+    </h1>
+
+    <hr>
+
+    <h2>
+
+        📊 Statistics
+
+    </h2>
+
+    <p>
+
+        Total Food Uploads:
+        {{ total_foods }}
+
+    </p>
+
+    <p>
+
+        Pending Claims:
+        {{ pending_claims }}
+
+    </p>
+
+    <hr>
+
+    <h2>
+
+        ⚡ Quick Actions
+
+    </h2>
+
+    <a href="/add-food/">
+
+        Add Food
+
+    </a>
+
+    <br><br>
+
+    <a href="/restaurant-claims/">
+
+        View Claims
+
+    </a>
+
+    <br><br>
+
+    <a href="/predict-food/">
+
+        Predict Food Waste
+
+    </a>
+
+    <hr>
+
+    <h2>
+
+        🥗 Recent Uploads
+
+    </h2>
+
+    {% for food in recent_foods %}
+
+        <div>
+
+            <h3>
+
+                {{ food.food_name }}
+
+            </h3>
+
+            <p>
+
+                Quantity:
+                {{ food.quantity }}
+
+            </p>
+
+            <p>
+
+                Type:
+                {{ food.food_type }}
+
+            </p>
+
+            <hr>
+
+        </div>
+
+    {% empty %}
+
+        <p>
+
+            No food uploaded yet.
+
+        </p>
+
+    {% endfor %}
+
+</body>
+
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>FoodBridge AI</title>
+
+</head>
+
+<body>
+
+    <h1>
+        🍱 FoodBridge AI
+    </h1>
+
+    <h2>
+        Reduce Food Waste.
+        Feed Communities.
+    </h2>
+
+    <hr>
+
+    <h2>
+        🌍 Platform Impact
+    </h2>
+
+    <p>
+
+        Total Food Listings:
+        {{ total_food_items }}
+
+    </p>
+
+    <hr>
+
+    <h2>
+        🏆 Top Helping Restaurants
+    </h2>
+
+    {% for restaurant in top_restaurants %}
+
+        <div>
+
+            <h3>
+
+                <a href="/restaurant/{{ restaurant.id }}/">
+
+                    {{ restaurant.username }}
+
+                </a>
+
+            </h3>
+
+            <p>
+
+                Food Contributions:
+                {{ restaurant.total_food }}
+
+            </p>
+
+            <p>
+
+                ❤️ Supports:
+                {{ restaurant.total_supports }}
+
+            </p>
+
+            <a href="/support/{{ restaurant.id }}/">
+
+                Support Restaurant
+
+            </a>
+
+            <hr>
+
+        </div>
+
+    {% endfor %}
+
+    <h2>
+        🍱 Latest Food Available
+    </h2>
+
+    {% for food in foods %}
+
+        <div>
+
+            <h3>
+
+                {{ food.food_name }}
+
+            </h3>
+
+            <p>
+
+                Restaurant:
+                <a href="/restaurant/{{ food.restaurant.id }}/">
+
+                    {{ food.restaurant.username }}
+
+                </a>
+
+            </p>
+
+            <p>
+
+                Quantity:
+                {{ food.quantity }}
+
+            </p>
+
+            <p>
+
+                Type:
+                {{ food.food_type }}
+
+            </p>
+
+            <p>
+
+                Expiry Time:
+                {{ food.expiry_time }}
+
+            </p>
+
+            {% if food.food_type == 'discount' %}
+
+                <p>
+
+                    Price:
+                    ₹{{ food.price }}
+
+                </p>
+
+            {% endif %}
+
+            <hr>
+
+        </div>
+
+    {% endfor %}
+
+    <a href="/feed/">
+
+        View Full Feed
+
+    </a>
+
+</body>
+
+</html>
